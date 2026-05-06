@@ -3,18 +3,32 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Section extends Model
 {
-    protected $fillable = ['page_id', 'type', 'order'];
+    protected $fillable = [
+        'page_id',
+        'type',
+        'variant',
+        'order',
+        'is_active',
+    ];
 
-    public function page()
+    protected $casts = [
+        'order' => 'integer',
+        'is_active' => 'boolean',
+    ];
+
+    public function page(): BelongsTo
     {
         return $this->belongsTo(Page::class);
     }
 
-    public function translations()
+    public function translations(): HasMany
     {
         return $this->hasMany(SectionTranslation::class);
     }
 }
+

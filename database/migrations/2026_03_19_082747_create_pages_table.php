@@ -13,9 +13,14 @@ return new class extends Migration
     {
         Schema::create('pages', function (Blueprint $table) {
             $table->id();
-            $table->string('slug')->unique(); // home, about
-            $table->string('title')->nullable();
+
+            $table->string('slug')->unique();
+            $table->boolean('is_published')->default(false);
+
             $table->timestamps();
+
+            $table->index('slug');
+            $table->index('is_published');
         });
     }
 

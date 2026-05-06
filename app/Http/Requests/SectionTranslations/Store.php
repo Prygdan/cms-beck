@@ -23,9 +23,21 @@ class Store extends FormRequest
     public function rules(): array
     {
         return [
-            'section_id'    => ['required', 'integer', 'exists:sections,id'],
-            'locale'        => ['required', 'string', $this->sectionLocaleUniqueRule()],
-            'data'          => ['required', 'array']
+            'section_id' => ['required', 'integer', 'exists:sections,id'],
+            'locale' => [
+                'required', 'string', 'max:10',
+                $this->sectionLocaleUniqueRule()
+            ],
+            'data' => ['nullable', 'array'],
+        ];
+    }
+
+    public function attributes()
+    {
+        return [
+            'section_id'    =>  'Секція',
+            'locale'        =>  'Мова',
+            'data'          =>  'Контент'
         ];
     }
 

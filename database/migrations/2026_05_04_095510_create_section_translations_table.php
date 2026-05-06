@@ -14,12 +14,18 @@ return new class extends Migration
     {
         Schema::create('section_translations', function (Blueprint $table) {
             $table->id();
+
             $table->foreignIdFor(Section::class)->constrained()->cascadeOnDelete();
-            $table->string('locale'); // ua, en
-            $table->json('data'); // ВСІ ДАНІ
+
+            $table->string('locale', 10);
+
+            $table->json('data')->nullable();
+
             $table->timestamps();
 
             $table->unique(['section_id', 'locale']);
+
+            $table->index('locale');
         });
     }
 

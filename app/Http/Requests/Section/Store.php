@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Section;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class Store extends FormRequest
 {
@@ -23,15 +22,22 @@ class Store extends FormRequest
     public function rules(): array
     {
         return [
-            'page_id'   =>  ['required', 'integer', 'exists:pages,id'],
-            'type'      =>  ['required', 'string', $this->pageUniqueRule()],
-            'order'     =>  ['nullable', 'integer']
+            'page_id'   => ['required', 'integer', 'exists:pages,id'],
+            'type'      => ['required', 'string', 'max:255'],
+            'variant'   => ['nullable', 'string', 'max:255'],
+            'order'     => ['nullable', 'integer', 'min:0'],
+            'is_active' => ['sometimes', 'boolean'],
         ];
     }
 
-    protected function pageUniqueRule()
+    public function attributes()
     {
-        return Rule::unique('sections')
-            ->where(fn ($q) => $q->where('page_id', $this->page_id));
+        return [
+            'page_id'   =>  'Сторінка',
+            'type'      =>  'Тип',
+            'variant'   =>  'Варіант',
+            'order'     =>  'Послідовність',
+            'is_active' =>  'Статус',
+        ];
     }
 }

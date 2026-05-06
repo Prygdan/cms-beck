@@ -2,13 +2,14 @@
 
 namespace App\Http\Requests\Section;
 
-use Illuminate\Validation\Rule;
-
 class Update extends Store {
-  protected function pageUniqueRule()
-    {
-      return Rule::unique('sections')
-          ->where(fn ($q) => $q->where('page_id', $this->page_id))
-          ->ignore($this->section->id);
-    }
+  public function rules(): array
+  {
+    return [
+      'type' => ['sometimes', 'required', 'string', 'max:255'],
+      'variant' => ['nullable', 'string', 'max:255'],
+      'order' => ['nullable', 'integer', 'min:0'],
+      'is_active' => ['sometimes', 'boolean'],
+    ];
+  }
 }

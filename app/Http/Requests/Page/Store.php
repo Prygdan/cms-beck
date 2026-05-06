@@ -24,8 +24,16 @@ class Store extends FormRequest
     public function rules(): array
     {
         return [
-            'slug'  =>  ['required', 'string', 'min:2', 'max:100', $this->slugUniqueRule()],
-            'title' =>  ['required', 'string', 'min:2', 'max:100']
+            'slug'          =>  ['required', 'string', 'min:2', 'max:255', $this->slugUniqueRule()],
+            'is_published'  =>  ['sometimes', 'boolean'],
+        ];
+    }
+
+    public function attributes()
+    {
+        return [
+            'slug'          =>  'URL слаг',
+            'is_published'  =>  'Активна'
         ];
     }
 
