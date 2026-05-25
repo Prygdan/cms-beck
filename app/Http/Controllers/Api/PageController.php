@@ -10,12 +10,17 @@ use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
+        $locale = $request->query('locale', 'ua');
+
         return response()->json(
             Page::query()
                 ->where('is_published', true)
-                ->get(['slug', 'is_published', 'updated_at'])
+                ->with(['translations' => function ($query) use ($locale) {
+                    $query->where('locale', $locale);
+                }])
+                ->get()
         );
     }
 
